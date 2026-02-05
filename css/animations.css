@@ -1,0 +1,307 @@
+/* ===========================
+   ANIMATIONS
+   =========================== */
+
+/* Pulsing glow for selected cells */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px currentColor;
+    }
+
+    50% {
+        box-shadow: 0 0 25px currentColor, 0 0 40px currentColor;
+    }
+}
+
+/* Glowing text animation */
+@keyframes text-glow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+    }
+
+    50% {
+        text-shadow: 0 0 20px currentColor, 0 0 40px currentColor, 0 0 60px currentColor;
+    }
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade out animation */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+/* Success particle explosion */
+@keyframes particle-burst {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Shake animation for loss */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-10px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(10px);
+    }
+}
+
+/* Zoom in animation */
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Slide in from top */
+@keyframes slideInTop {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Border glow animation */
+@keyframes border-glow {
+
+    0%,
+    100% {
+        border-color: rgba(0, 243, 255, 0.2);
+    }
+
+    50% {
+        border-color: rgba(0, 243, 255, 0.8);
+    }
+}
+
+/* Countdown pulse */
+@keyframes countdown-pulse {
+    0% {
+        transform: scale(1);
+        color: var(--neon-cyan);
+    }
+
+    50% {
+        transform: scale(1.1);
+        color: var(--neon-pink);
+    }
+
+    100% {
+        transform: scale(1);
+        color: var(--neon-cyan);
+    }
+}
+
+/* ===========================
+   ANIMATION CLASSES
+   =========================== */
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-fade-out {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+.animate-zoom-in {
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.animate-slide-in {
+    animation: slideInTop 0.5s ease-out forwards;
+}
+
+/* Cell-specific animations */
+.cell-high-risk {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.cell-medium-risk {
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.cell-low-risk {
+    animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Status indicator animations */
+.status-indicator.active {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+}
+
+.status-indicator.betting {
+    animation: border-glow 2s ease-in-out infinite;
+}
+
+/* Timer urgent state */
+.round-timer.urgent {
+    animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+/* Neon text pulse */
+.neon-text {
+    animation: text-glow 3s ease-in-out infinite;
+}
+
+/* Hover effects */
+.mode-btn,
+.btn,
+.quick-bet,
+.cell-item {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mode-btn:hover,
+.btn:hover:not(:disabled),
+.quick-bet:hover {
+    transform: translateY(-2px);
+}
+
+.mode-btn:active,
+.btn:active:not(:disabled),
+.quick-bet:active {
+    transform: translateY(0);
+}
+
+/* Win notification particles */
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particle-burst 1s ease-out forwards;
+}
+
+/* Scrollbar styling */
+.betting-panel::-webkit-scrollbar,
+.selected-cells-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.betting-panel::-webkit-scrollbar-track,
+.selected-cells-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.betting-panel::-webkit-scrollbar-thumb,
+.selected-cells-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 243, 255, 0.3);
+    border-radius: 4px;
+}
+
+.betting-panel::-webkit-scrollbar-thumb:hover,
+.selected-cells-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 243, 255, 0.5);
+}
+
+/* Loading spinner */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(0, 243, 255, 0.1);
+    border-top-color: var(--neon-cyan);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Success/Win effects */
+.notification-content.win .notification-icon {
+    animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: var(--neon-green);
+    filter: drop-shadow(0 0 20px var(--neon-green));
+}
+
+.notification-content.win .notification-title {
+    color: var(--neon-green);
+    animation: text-glow 2s ease-in-out infinite;
+}
+
+/* Loss effects */
+.notification-content.loss .notification-icon {
+    animation: shake 0.5s ease-in-out;
+    color: var(--neon-pink);
+    filter: drop-shadow(0 0 20px var(--neon-pink));
+}
+
+.notification-content.loss .notification-title {
+    color: var(--neon-pink);
+}
+
+/* Smooth transitions */
+* {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*:not(.animate-fade-in):not(.animate-fade-out):not(.animate-zoom-in):not(.animate-shake):not(.animate-slide-in) {
+    transition-duration: 200ms;
+}
